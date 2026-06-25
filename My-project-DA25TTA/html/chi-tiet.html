@@ -1,0 +1,36 @@
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản Phẩm</title>
+
+  
+
+
+</head>
+<body>
+  <div class="container">
+    <img src ="" alt ="" id ="image">
+    <P id = "name">tên sản phẩm</P>
+     <P id = "price">giá</P>
+      <P id = "derc">mô tả</P>
+      </div>
+      <script>
+         const urlParams = new URLSearchParams(window.location.search);
+         const productId = urlParams.get('masp');
+         let found = product.find(item=>item.id === productId);
+         if(found)
+         {
+            document.getElementById("name").innerHTML = found.name;
+             document.getElementById("price").innerHTML = found.price;
+             document.getElementById("desc").innerHTML = found.desc;
+            document.getElementById("image").innerHTML = found.image;
+            document.getElementById("image").innerHTML = found.name;
+            
+
+         }
+
+      </script>
+</body>
+</html>
