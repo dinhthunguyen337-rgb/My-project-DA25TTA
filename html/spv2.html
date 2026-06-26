@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm</title>
+    <script src="../js/data.js"></script>
+    <script src="../js/lib.js"></script>
+    <style>
+    .row h5, .row h2 { 
+        color: #007bff !important; 
+    }
+    
+    /* Đổi màu giá tiền (Thay #28a745 bằng màu bạn muốn) */
+    .row p, .row span, #price { 
+        color: #28a745 !important; 
+    }
+    
+    /* Nếu bạn muốn đổi luôn màu nền TÍM của các ô thành màu khác (ví dụ màu xám đen #333) */
+    .row .card, .row > div > div { 
+        background: #333333 !important; 
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <img src="" alt="" id="img">
+        <div class="info">
+            <h2 id="name">Tên sản phẩm</h2>
+            <p id="price">Giá</p>
+            <p id="desc">Mô tả</p>
+          <div style="margin-top: 15px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap;">
+    <button onclick="alert('Đã mua')" style="display:inline-block; padding:8px 20px; background:#007bff; color:white; border-radius:20px; text-decoration:none; font-weight:bold; font-size:0.85rem; border:none; cursor:pointer;">
+        Mua ngay
+    </button>
+    
+    <button onclick="alert('Đã thêm vào giỏ!')" style="display:inline-block; padding:8px 20px; background:#0056b3; color:white; border-radius:20px; text-decoration:none; font-weight:bold; font-size:0.85rem; border:none; cursor:pointer;">
+        Thêm giỏ hàng
+    </button>
+    
+    <a href="san-phamv2.html" style="color: #007bff; text-decoration: none; font-weight: bold; font-size:0.85rem; width: 100%; text-align: center; margin-top: 8px; display: block;">
+    ← Quay lại
+</a>
+</div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('masp');
+
+        console.log("masp lấy từ URL:", productId);
+        console.log("Danh sách products:", products);
+
+        let found = products.find(item => String(item.id) === String(productId));
+
+        console.log("Sản phẩm tìm được:", found);
+
+        if (found) {
+            // Dò nhiều khả năng tên field khác nhau để không bị thiếu dữ liệu
+            const ten   = found.names ?? found.name ?? "Không có tên";
+            const gia   = found.price ?? found.gia ?? "Không có giá";
+            const moTa  = found.description ?? found.desc ?? found.mota ?? "Chưa có mô tả";
+            const anh   = found.image ?? found.img ?? found.hinh ?? found.anh ?? "";
+
+            document.getElementById("name").innerHTML  = ten;
+            document.getElementById("price").innerHTML = gia;
+            document.getElementById("desc").innerHTML  = moTa;
+            document.getElementById("img").src         = anh;
+            document.getElementById("img").alt         = ten;
+
+            if (!anh) {
+                console.warn("⚠️ Không tìm thấy field ảnh (image/img/hinh/anh) trong object sản phẩm. Kiểm tra lại data.js.");
+            }
+            if (!found.description && !found.desc && !found.mota) {
+                console.warn("⚠️ Không tìm thấy field mô tả (description/desc/mota) trong object sản phẩm. Kiểm tra lại data.js.");
+            }
+        } else {
+            console.warn("⚠️ Không tìm thấy sản phẩm khớp với masp =", productId, "— kiểm tra lại URL hoặc id trong data.js.");
+            document.getElementById("name").innerHTML = "Không tìm thấy sản phẩm";
+            document.getElementById("price").innerHTML = "";
+            document.getElementById("desc").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
